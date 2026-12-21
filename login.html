@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>AFlix — Sign In</title>
 
 <!-- ── PWA / iOS HOME SCREEN ── -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#05050A">
+<meta name="theme-color" content="#070709">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -21,93 +21,108 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
 
 <style>
+:root{
+  color-scheme:dark;
+  --text:#faf9fb;
+  --muted:#b4b3bd;
+  --red:#ff243f;
+  --accent:#ff7181;
+  --action:linear-gradient(115deg,#e31534,#c50a27);
+}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
-  font-family:'DM Sans',sans-serif;
-  background:#05050A;
-  background-image:radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,168,76,.08) 0%, transparent 65%);
-  min-height:100vh;
+  font-family:'DM Sans',system-ui,sans-serif;color:var(--text);
+  background:radial-gradient(ellipse at 50% 22%,#510a1b80,transparent 59%),
+             linear-gradient(98deg,#070709 25%,#13080e 50%,#070709 75%);
+  min-height:100vh;min-height:100svh;
   display:flex;align-items:center;justify-content:center;
-  padding:1.5rem;
-  padding-top:calc(1.5rem + env(safe-area-inset-top,0px));
-  padding-bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));
+  padding:calc(1.25rem + env(safe-area-inset-top,0px)) calc(1rem + env(safe-area-inset-right,0px))
+          calc(1.25rem + env(safe-area-inset-bottom,0px)) calc(1rem + env(safe-area-inset-left,0px));
   -webkit-font-smoothing:antialiased;
 }
+body::before,body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:linear-gradient(98deg,transparent 14%,#ed03231c 23%,#ff234244 23.1%,transparent 23.2%);
+}
+body::after{transform:rotate(180deg)}
 .gate-box{
-  width:100%;max-width:380px;
-  background:#0c0c0e;
-  border:1px solid rgba(255,255,255,0.08);
-  border-radius:16px;
-  padding:2rem 1.75rem 1.75rem;
-  display:flex;flex-direction:column;gap:1.1rem;
-  box-shadow:0 40px 90px rgba(0,0,0,.7);
+  width:min(100%,410px);position:relative;z-index:1;
+  background:linear-gradient(160deg,#1d151b,#101014 48%);
+  border:1px solid #ffffff1a;border-radius:24px;
+  padding:clamp(1.3rem,6vw,2.25rem);
+  display:flex;flex-direction:column;gap:1.15rem;
+  box-shadow:0 32px 88px #0009,inset 0 1px #ffffff0a;
 }
-.gate-logo{
-  font-family:'Syne',sans-serif;font-weight:800;font-size:1.7rem;
-  letter-spacing:-.04em;text-align:center;margin-bottom:.2rem;
-  color:#f0f0f2;
-}
-.gate-logo em{color:#C9A84C;font-style:normal}
-.gate-sub{
-  font-size:.82rem;color:#8e8e9e;text-align:center;margin-top:-.6rem;
-}
-label{
-  font-size:.75rem;font-weight:600;color:#8e8e9e;
-  text-transform:uppercase;letter-spacing:.08em;
-  display:block;margin-bottom:.38rem;
-}
+.gate-logo{display:flex;justify-content:center;margin:.5rem auto .25rem}
+.gate-logo svg{width:clamp(124px,38vw,158px);display:block}
+.gate-sub{font-size:.95rem;line-height:1.4;color:var(--muted);text-align:center;margin-bottom:.5rem}
+label{font-size:.88rem;font-weight:600;display:block;margin-bottom:.48rem}
 input{
-  width:100%;padding:.72rem 1rem;
-  background:#17171a;border:1px solid rgba(255,255,255,0.08);
-  border-radius:9px;color:#f0f0f2;
-  font-size:1rem;font-family:'DM Sans',sans-serif;
-  outline:none;-webkit-appearance:none;
-  transition:border-color .18s;
+  width:100%;padding:.8rem 1rem;min-height:50px;
+  background:#09090d;border:1px solid #ffffff26;
+  border-radius:12px;color:var(--text);caret-color:var(--accent);
+  font:inherit;font-size:1rem;outline:none;-webkit-appearance:none;
+  transition:border-color .18s,box-shadow .18s;
 }
-input:focus{border-color:rgba(201,168,76,0.55);}
-input::placeholder{color:#4e4e5a}
-#gateCodeInput{
-  letter-spacing:.25em;font-size:1.2rem;font-weight:600;text-align:center;
-}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #f4183829}
+input::placeholder{color:#95959f;opacity:1}
+#gateCodeInput{letter-spacing:.28em;font-size:1.16rem;font-weight:600;text-align:center}
 .gate-btn{
-  width:100%;padding:.82rem;
-  background:#C9A84C;color:#07070a;border:none;border-radius:9px;
-  font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:700;
-  cursor:pointer;transition:background .2s,transform .15s;
-  margin-top:.2rem;
+  width:100%;min-height:50px;padding:.82rem;
+  background:var(--action);color:#fff;border:none;border-radius:12px;
+  font:inherit;font-size:1rem;font-weight:700;
+  cursor:pointer;transition:box-shadow .2s,transform .18s;
+  box-shadow:0 6px 24px #ee143634,inset 0 1px #ffffff30;
+  margin-top:.35rem;
 }
-.gate-btn:hover{background:#E8C566}
+.gate-btn:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .gate-btn:active{transform:scale(.98)}
-.gate-btn:disabled{background:#2a2a2e;color:#4e4e5a;cursor:not-allowed;transform:none}
+@media(hover:hover){.gate-btn:hover{box-shadow:0 8px 30px #ee143650}}
+.gate-btn:disabled{background:#26262d;color:var(--muted);box-shadow:none;cursor:not-allowed;transform:none}
 .gate-msg{
-  font-size:.82rem;text-align:center;
-  padding:.55rem .8rem;border-radius:8px;display:none;
+  font-size:.88rem;line-height:1.45;text-align:center;
+  padding:.65rem .8rem;border-radius:10px;display:none;overflow-wrap:anywhere;
 }
-.gate-msg.err{
-  display:block;background:rgba(232,25,44,.1);
-  border:1px solid rgba(232,25,44,.3);color:#ff6b7a;
-}
-.gate-msg.ok{
-  display:block;background:rgba(61,220,132,.08);
-  border:1px solid rgba(61,220,132,.25);color:#3ddc84;
-}
+.gate-msg.err{display:block;background:#ed123216;border:1px solid #ed123258;color:#ff94a0}
+.gate-msg.ok{display:block;background:#3ddc8414;border:1px solid #3ddc8440;color:#55ed9a}
 .gate-spin{
   display:inline-block;width:16px;height:16px;
-  border:2px solid rgba(255,255,255,.15);border-top-color:#fff;
+  border:2px solid #ffffff30;border-top-color:#fff;
   border-radius:50%;animation:gspin .65s linear infinite;
   vertical-align:middle;margin-right:6px;
 }
 @keyframes gspin{to{transform:rotate(360deg)}}
-.gate-footer{
-  font-size:.73rem;color:#4e4e5a;text-align:center;margin-top:.3rem;
+.gate-footer{font-size:.8rem;line-height:1.45;color:var(--muted);text-align:center}
+@media(prefers-reduced-motion:no-preference){
+  .gate-box{animation:gateIn .48s cubic-bezier(.22,1,.36,1)}
+  @keyframes gateIn{from{opacity:0;transform:translateY(12px)}}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .gate-btn:active{transform:none}
+}
+@media(max-height:500px) and (min-width:560px){
+  .gate-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,680px);padding:1.2rem 1.5rem;gap:.8rem}
+  .gate-logo,.gate-sub,.gate-msg,.gate-btn,.gate-footer{grid-column:1/-1;margin-block:0}
+  .gate-logo svg{width:105px}
+  input,.gate-btn{min-height:44px;padding:.55rem .8rem}
 }
 </style>
 </head>
 <body>
 
-<div class="gate-box">
-  <div class="gate-logo">A<em>F</em>LIX</div>
+<main class="gate-box">
+  <h1 class="gate-logo" aria-label="Aflix">
+    <svg viewBox="0 0 286 64" aria-hidden="true">
+      <g transform="translate(9 0) skewX(-8)" fill="#fff">
+        <path fill-rule="evenodd" d="M0 64 24 0h21l24 64H50l-4-12H22l-4 12Zm27-26h14l-7-21Z"/>
+      <path fill="#ff243f" d="M73 0h53l-5 15H91v11h27l-5 15H91v23H73Z"/>
+      <path d="M130 0h18v49h32l-5 15h-45Z"/>
+      <path d="M184 0h18v64h-18Z"/>
+      <path d="M206 0h22l13 19 13-19h21l-23 31 24 33h-22l-14-20-14 20h-21l24-33Z"/>
+      </g>
+    </svg>
+  </h1>
   <div class="gate-sub">Enter your license to continue</div>
   <div>
     <label for="gateUserInput">Username</label>
@@ -119,10 +134,10 @@ input::placeholder{color:#4e4e5a}
     <input type="password" id="gateCodeInput" placeholder="000000"
            maxlength="6" autocomplete="off" inputmode="numeric">
   </div>
-  <div class="gate-msg" id="gateMsg"></div>
+  <div class="gate-msg" id="gateMsg" role="status"></div>
   <button class="gate-btn" id="gateBtn" onclick="aflixVerifyLicense()">Access AFlix</button>
   <div class="gate-footer">Need access? Contact the administrator.</div>
-</div>
+</main>
 
 <script>
 (function () {
